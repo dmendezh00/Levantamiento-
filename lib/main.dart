@@ -109,10 +109,11 @@ class ModeloPuntos extends Modelo {
     final eq = equipos
       ..sort((a, b) =>
           (ataque[b]! / defensa[b]!).compareTo(ataque[a]! / defensa[a]!));
+    final dm = defensa.values.reduce((a, b) => a + b) / defensa.length;
     return [
       for (final e in eq)
         MapEntry(e,
-            'Atq ${ataque[e]!.toStringAsFixed(2)}   Def ${defensa[e]!.toStringAsFixed(2)}')
+            'Atq ${ataque[e]!.toStringAsFixed(2)}   Def ${(defensa[e]! / dm).toStringAsFixed(2)}')
     ];
   }
 
